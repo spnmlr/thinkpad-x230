@@ -49,6 +49,10 @@ Messung der Bozorth3-Matching-Scores unter realen Testbedingungen:
 > [!NOTE]
 > **Sicherheitshinweis & Patch-Wirkungsbereich:** Das Absenken von `bz3_threshold` (`20 → 10`) und `MIN_COMPUTABLE_BOZORTH_MINUTIAE` (`10 → 6`) ist ein bewusster Komfort-Kompromiss für den schmalen 144-px-Streifensensor und erhöht die theoretische False Acceptance Rate (FAR) gegenüber den Upstream-Standards. Die 6 Test-Swipes dienen als Plausibilitätstest, nicht als formale biometrische Zertifizierung – für hohe Sicherheitsanforderungen weiterhin starke Passwörter/LUKS nutzen. Zudem gelten die Anpassungen in `bozorth.h` und `lfs.h` global für alle `libfprint`-Bildtreiber in diesem Build.
 
+### Alternative: SIGFM-Matcher (OpenCV 4)
+
+Falls Bozorth3 trotz dieses Patches auf dem Sensor zu häufig ablehnt, siehe [Issue #1](https://github.com/spnmlr/thinkpad-x230/issues/1) und [`noomorph/libfprint` (`upek-147e2020`)](https://github.com/noomorph/libfprint/tree/upek-147e2020) (inkl. Ubuntu-24.04-Installationsskript unter [`upek/`](https://github.com/noomorph/libfprint/tree/upek-147e2020/upek)). Der Fork stellt `upektc_img` auf den SIFT-basierten SIGFM-Matcher aus [Upstream-MR 418](https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/418) um (getestet auf einem ThinkPad W530 unter Ubuntu 24.04). Zu beachten ist, dass SIGFM einen `libfprint`-Fork samt **OpenCV 4** (Build/Laufzeit) und `doctest` (Build) als Abhängigkeiten erfordert, während der Patch in diesem Repository ohne zusätzliche Dependencies auskommt.
+
 ---
 
 ## 3. Schnellinstallation (Arch Linux / CachyOS)

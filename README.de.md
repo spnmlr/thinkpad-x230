@@ -290,10 +290,11 @@ Die integrierte Intel HD 4000 GPU unterstützt H.264-Hardwaredekodierung über V
 - **Standard X230 Chiclet-Tastatur:** Das System ist vorkonfiguriert für die originale 6-Reihen-Tastatur (`CONFIG_KEYBOARD = n`).
 - **Klassische X220 7-Reihen-Tastatur (Classic Keyboard Mod):** Falls eine klassische ThinkPad-Tastatur verbaut wird, muss `thinkpad-ec` mit `CONFIG_KEYBOARD = y` kompiliert und geflasht werden, damit alle Scancodes (Pos1, Ende, BildAuf/Ab) hardwareseitig korrekt übersetzt werden.
 
-### 4. Fingerabdruck-Sensor (Upek TouchChip 147e:2020)
-Unter Standard-Linux scheitert der verbaute Wischsensor fast immer (`verify-no-match` oder `short scan`). Ursache sind Upstream-Bugs in `libfprint` (fehlende DPI-Initialisierung, zu aggressiver Randfilter für 144px Sensoren) sowie USB-Autosuspend durch TLP.
-- **Lösung:** Vollständiger Patch, PKGBUILD und TLP-Konfiguration im Ordner [`fingerprint/`](fingerprint/).
+### 4. Fingerabdruck-Sensor (Upek TouchChip `147e:2020` / `upektc_img`)
+Unter Standard-Linux scheitert der verbaute TCS4x-Wischsensor (auch in ThinkPad **X220, T430 und W530** verbaut) fast immer mit `verify-no-match`, `enroll-swipe-too-short` oder `short scan, aborting`. Ursache sind Upstream-Bugs in `libfprint` (`upektc_img`: fehlende DPI-Initialisierung `ppmm = 0.0`, zu aggressiver 10-px-Randfilter für 144-px-Sensoren) sowie USB-Autosuspend durch TLP.
+- **Lösung:** Vollständiger Minimal-Patch, PKGBUILD und TLP-Konfiguration im Ordner [`fingerprint/`](fingerprint/).
 - **Ergebnis:** Zuverlässiges Entsperren beim **ersten Wisch** für Login und `sudo` (gemessene Bozorth3-Scores: `0–3` bei 6 Fremdfinger-Test-Swipes vs. `11–17` beim registrierten Finger; siehe [`fingerprint/README.de.md`](fingerprint/README.de.md) zum Komfort-/FAR-Trade-off).
+- **Alternative (SIGFM):** Falls Bozorth3 auf dem Sensor weiterhin zu häufig ablehnt, verweist [`fingerprint/README.de.md`](fingerprint/README.de.md#alternative-sigfm-matcher-opencv-4) auf den OpenCV-4-/SIGFM-Fork aus [Issue #1](https://github.com/spnmlr/thinkpad-x230/issues/1).
 - **Installation:**
   ```bash
   cd fingerprint

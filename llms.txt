@@ -35,6 +35,7 @@
      3. NIST NBIS `PERIMETER_PTS_DISTANCE = 10` in `lfs.h` strips 20 pixels horizontally from a 144-pixel-wide swipe sensor, destroying >75% of valid minutiae so Bozorth3 aborts (`< 10` minutiae).
      4. Leaving backup `.so.orig` files inside `/usr/lib/` causes `ldconfig` to hijack the `libfprint-2.so.2` SONAME symlink back to the unpatched binary on any package update.
    - **Solution:** Apply `fingerprint/libfprint-upektc-fix.patch` (`img->ppmm = 20.0`, `PERIMETER_PTS_DISTANCE = 3`, `MIN_COMPUTABLE_BOZORTH_MINUTIAE = 6`, `bz3_threshold = 10`), install `fingerprint/01-fingerprint.conf` (`USB_DENYLIST="147e:2020"`), add `IgnorePkg = libfprint` in `/etc/pacman.conf`, and **re-enroll** fingerprints (`fprintd-enroll`) so templates store 25–30 minutiae instead of 4–5. Automated via `fingerprint/install.sh`.
+   - **Alternative (SIGFM):** For sensors where Bozorth3 still has low match rates, `noomorph/libfprint` (`upek-147e2020`) switches `upektc_img` to the SIFT-based SIGFM matcher from upstream MR 418 (requires OpenCV 4 at build/runtime and `doctest` at build time; see Issue #1).
 
 6. **Problem: Bluetooth audio dropouts / 2.4 GHz Wi-Fi interference / duplicate `hci0` & `hci1` adapters after upgrading to Intel 7260AC**
    - **Root Cause:** Intel Dual Band Wireless-AC 7260 (`8086:08b2`) exposes a secondary USB Bluetooth controller (`8087:07dc`) sharing the Wi-Fi antenna, conflicting with the X230's dedicated Broadcom BDC-4.0 (`0a5c:21e6`) daughter card.

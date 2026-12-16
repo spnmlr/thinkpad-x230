@@ -290,10 +290,11 @@ The integrated Intel HD 4000 GPU supports H.264 hardware decoding via VA-API (`l
 - **Standard X230 Chiclet Keyboard:** Preconfigured for the stock 6-row keyboard (`CONFIG_KEYBOARD = n`).
 - **Classic 7-Row Keyboard Mod (X220 Keyboard):** If swapping in a classic 7-row keyboard, compile `thinkpad-ec` with `CONFIG_KEYBOARD = y` to remap all scancodes (Home, End, PageUp/Down) at the hardware controller level.
 
-### 4. Fingerprint Reader (Upek TouchChip 147e:2020)
-Under standard Linux, the TCS4x swipe reader suffers from upstream bugs in `libfprint` (uninitialized DPI, overly aggressive 10-pixel boundary filtering) and TLP USB autosuspend.
-- **Solution:** Complete patch, PKGBUILD, and automated installer in [`fingerprint/`](fingerprint/).
+### 4. Fingerprint Reader (Upek TouchChip `147e:2020` / `upektc_img`)
+Under standard Linux, the TCS4x swipe reader (also used in ThinkPad **X220, T430, and W530**) frequently fails with `verify-no-match`, `enroll-swipe-too-short`, or `short scan, aborting`. The root causes are upstream bugs in `libfprint` (`upektc_img`: uninitialized DPI `ppmm = 0.0`, overly aggressive 10-pixel boundary filtering on 144 px scans) plus TLP USB autosuspend.
+- **Solution:** Complete minimal patch, PKGBUILD, and automated installer in [`fingerprint/`](fingerprint/).
 - **Result:** Reliable **1st-swipe unlock** for login and `sudo` (measured Bozorth3 scores: `0–3` on 6 wrong-finger test swipes vs. `11–17` on registered swipes; see [`fingerprint/README.md`](fingerprint/README.md) for the usability vs. FAR trade-off).
+- **Alternative (SIGFM):** If Bozorth3 still yields a low match rate on your sensor, [`fingerprint/README.md`](fingerprint/README.md#alternative-sigfm-matcher-opencv-4) links the OpenCV 4 / SIGFM fork from [Issue #1](https://github.com/spnmlr/thinkpad-x230/issues/1).
 - **Installation:**
   ```bash
   cd fingerprint

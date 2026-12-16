@@ -49,6 +49,10 @@ Real-world Bozorth3 match scores tested on the ThinkPad X230:
 > [!NOTE]
 > **Security Trade-off & Patch Scope:** Lowering `bz3_threshold` (`20 → 10`) and `MIN_COMPUTABLE_BOZORTH_MINUTIAE` (`10 → 6`) is a deliberate usability trade-off for the narrow 144 px swipe sensor and increases the theoretical False Acceptance Rate (FAR) compared to upstream defaults. The 6-swipe check above is a sanity test, not a formal biometric evaluation; keep strong password/LUKS encryption for high-security use cases. Also note that the edits in `bozorth.h` and `lfs.h` apply globally to all `libfprint` image drivers in this build.
 
+### Alternative: SIGFM Matcher (OpenCV 4)
+
+If Bozorth3 still yields a low match rate on your sensor despite this patch, see [Issue #1](https://github.com/spnmlr/thinkpad-x230/issues/1) and [`noomorph/libfprint` (`upek-147e2020`)](https://github.com/noomorph/libfprint/tree/upek-147e2020) (with an Ubuntu 24.04 install script in [`upek/`](https://github.com/noomorph/libfprint/tree/upek-147e2020/upek)). That fork switches `upektc_img` to the SIFT-based SIGFM matcher from [upstream MR 418](https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/418) (tested on a ThinkPad W530 under Ubuntu 24.04). Note that SIGFM requires building a `libfprint` fork with **OpenCV 4** (build/runtime) and `doctest` (build) dependencies, whereas the patch in this repository keeps upstream `libfprint` dependencies unchanged.
+
 ---
 
 ## 3. Quick Installation (Arch Linux / CachyOS / Manjaro)
